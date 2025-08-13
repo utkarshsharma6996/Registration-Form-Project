@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #ececec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .form-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .gender-options, .course-options {
+            margin-top: 5px;
+        }
+        .gender-options label, .course-options label {
+            font-weight: normal;
+            margin-right: 10px;
+        }
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        button {
+            padding: 10px;
+            width: 48%;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .submit-btn {
+            background: #3498db;
+            color: white;
+        }
+        .submit-btn:hover {
+            background: #2980b9;
+        }
+        .reset-btn {
+            background: #e74c3c;
+            color: white;
+        }
+        .reset-btn:hover {
+            background: #c0392b;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f7f7f7;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Student Registration</h2>
+    <form id="regForm">
+        <label>Name:</label>
+        <input type="text" id="name" required>
+
+        <label>Age:</label>
+        <input type="number" id="age" min="1" required>
+
+        <label>Branch:</label>
+        <input type="text" id="branch" required>
+
+        <label>Year:</label>
+        <select id="year" required>
+            <option value="">Select Year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+        </select>
+
+        <label>Specialization:</label>
+        <input type="text" id="specialization" required>
+
+        <label>Gender:</label>
+        <div class="gender-options">
+            <input type="radio" name="gender" value="Male" required> Male
+            <input type="radio" name="gender" value="Female" required> Female
+            <input type="radio" name="gender" value="Other" required> Other
+        </div>
+
+        <label>Course Offerings:</label>
+        <div class="course-options">
+            <input type="checkbox" name="courses" value="TypeScript"> TypeScript
+            <input type="checkbox" name="courses" value="Python"> Python
+            <input type="checkbox" name="courses" value="MySQL"> MySQL
+            <input type="checkbox" name="courses" value="Project Management"> Project Management
+        </div>
+
+        <!-- Submit & Reset Buttons -->
+        <div class="button-container">
+            <button type="submit" class="submit-btn">Submit</button>
+            <button type="reset" class="reset-btn">Reset</button>
+        </div>
+    </form>
+
+    <div class="result-box" id="result"></div>
+</div>
+
+<script>
+    document.getElementById("regForm").addEventListener("submit", function(event) {
+        event.preventDefault(); // Stop page reload
+
+        let name = document.getElementById("name").value;
+        let age = document.getElementById("age").value;
+        let branch = document.getElementById("branch").value;
+        let year = document.getElementById("year").value;
+        let specialization = document.getElementById("specialization").value;
+        let gender = document.querySelector('input[name="gender"]:checked').value;
+        
+        let courses = [];
+        document.querySelectorAll('input[name="courses"]:checked').forEach((checkbox) => {
+            courses.push(checkbox.value);
+        });
+
+        if (courses.length === 0) {
+            alert("Please select at least one course.");
+            return;
+        }
+
+        // Display result
+        let resultBox = document.getElementById("result");
+        resultBox.style.display = "block";
+        resultBox.innerHTML = `
+            <strong>Registration Details:</strong><br>
+            Name: ${name}<br>
+            Age: ${age}<br>
+            Branch: ${branch}<br>
+            Year: ${year}<br>
+            Specialization: ${specialization}<br>
+            Gender: ${gender}<br>
+            Courses: ${courses.join(", ")}
+        `;
+    });
+</script>
+
+</body>
+</html> 
